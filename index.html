@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b5cad">
+<meta name="theme-color" content="#15284B">
 <title>Mis Acreditaciones</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
@@ -13,18 +13,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Acreditaciones">
 <style>
+/* Paleta STRACON: Azul #15284B, Rojo #F42534, Celeste #57C9E8, Navy 700/500, Grays, estados Verde/Ámbar/Rojo */
 :root {
-  --bg: #f3f5f7; --card: #ffffff; --text: #15202b; --muted: #586674; --line: #dce2e8;
-  --accent: #0b5cad; --accent-text: #ffffff; --focus: #0b5cad55;
-  --ok: #1b7a37; --ok-bg: #e2f3e7; --warn: #8a5800; --warn-bg: #fff2d4;
-  --bad: #b3261e; --bad-bg: #fde6e3; --na: #586674; --na-bg: #eceff2;
+  --bg: #F8F9FB; --card: #FFFFFF; --text: #15284B; --muted: #4B5F85; --line: #E5E7EB;
+  --brand: #15284B; --brand-text: #FFFFFF; --brand-sub: #C9D3E6; --brand-red: #F42534;
+  --accent: #15284B; --accent-text: #FFFFFF; --focus: #57C9E866;
+  --ok: #1F7A3A; --ok-bg: #E3F1E7; --warn: #7A5A00; --warn-bg: #FFF3C4; --warn-line: #FFC000;
+  --bad: #C41422; --bad-bg: #FDE4E6; --bad-line: #F42534; --na: #4B5F85; --na-bg: #EEF1F6;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1317; --card: #172027; --text: #e7ecf0; --muted: #98a6b2; --line: #29343d;
-    --accent: #5aa2ec; --accent-text: #06121e; --focus: #5aa2ec55;
-    --ok: #6fd38c; --ok-bg: #14301e; --warn: #f2c04d; --warn-bg: #33290d;
-    --bad: #ff8a80; --bad-bg: #3a1714; --na: #98a6b2; --na-bg: #222b33;
+    --bg: #0C1730; --card: #15284B; --text: #F8F9FB; --muted: #B4BCCB; --line: #2D3F66;
+    --brand: #15284B; --brand-text: #FFFFFF; --brand-sub: #B4BCCB;
+    --accent: #57C9E8; --accent-text: #15284B; --focus: #57C9E866;
+    --ok: #6FD38C; --ok-bg: #143A24; --warn: #FFE01E; --warn-bg: #3A3110; --warn-line: #FFC000;
+    --bad: #FF7A84; --bad-bg: #42161C; --bad-line: #F42534; --na: #B4BCCB; --na-bg: #22355C;
   }
 }
 * { box-sizing: border-box; }
@@ -32,12 +35,13 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text);
   font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
 .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
-.top { background: var(--card); border-bottom: 1px solid var(--line); }
+.top { background: var(--brand); color: var(--brand-text); border-bottom: 4px solid var(--brand-red); }
 .top .wrap { display: flex; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
-.top svg { flex: none; color: var(--accent); }
+.top svg { flex: none; color: var(--brand-text); }
+.top .marca { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--brand-sub); margin: 0 0 2px; }
 h1 { font-size: 20px; margin: 0; line-height: 1.2; }
-.sub { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-.sub .off { color: var(--warn); font-weight: 600; }
+.sub { margin: 2px 0 0; color: var(--brand-sub); font-size: 14px; }
+.sub .off { color: #FFE01E; font-weight: 600; }
 main { padding-top: 16px; padding-bottom: 24px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 .aviso { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
@@ -66,8 +70,8 @@ button.sec { background: transparent; color: var(--accent); border: 2px solid va
 .lista { display: grid; gap: 10px; margin-top: 12px; }
 .curso { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--na); border-radius: 12px; padding: 12px 14px; }
 .curso.k-ok { border-left-color: var(--ok); }
-.curso.k-warn { border-left-color: var(--warn); }
-.curso.k-bad { border-left-color: var(--bad); }
+.curso.k-warn { border-left-color: var(--warn-line); }
+.curso.k-bad { border-left-color: var(--bad-line); }
 .curso .cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .curso .tit { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 .curso .chip { flex: none; }
@@ -85,6 +89,7 @@ button.sec { background: transparent; color: var(--accent); border: 2px solid va
   <div class="wrap">
     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
     <div>
+      <p class="marca">STRACON · CONSTANCIA</p>
       <h1>Mis Acreditaciones</h1>
       <p class="sub" id="fechaDatos">Cargando datos…</p>
     </div>
